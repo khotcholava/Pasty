@@ -1,0 +1,111 @@
+#app {
+    height: 100vh;
+    text-align: center;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+#App {
+    height: 100vh;
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.clipboard-manager {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: rgba(27, 38, 54, 1);
+    color: #ffffff;
+    overflow: hidden;
+}
+
+.clipboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.clipboard-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.clipboard-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.header-button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+.header-button:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.clear-button {
+    background: rgba(255, 99, 71, 0.2);
+    color: #ff6347;
+}
+
+.clear-button:hover {
+    background: rgba(255, 99, 71, 0.3);
+}
+
+.clipboard-search {
+    padding: 12px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.search-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.search-input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.search-input:focus {
+    border-color: rgba(100, 149, 237, 0.5);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.error-message {
+    padding: 12px 20px;
+    background: rgba(255, 99, 71, 0.2);
+    color: #ff6347;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.keyboard-hint {
+    padding: 8px 20px;
+    text-align: center;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.02);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}

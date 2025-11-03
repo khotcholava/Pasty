@@ -1,0 +1,58 @@
+.clipboard-list {
+  display: flex;
+  flex-direction: row;
+  padding: 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  gap: 12px;
+  height: 100%;
+  align-items: stretch;
+}
+
+.clipboard-list::-webkit-scrollbar {
+  height: 8px;
+}
+
+.clipboard-list::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+.clipboard-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+.clipboard-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.clipboard-list-empty {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+  min-height: 200px;
+  width: 100%;
+}
+
+.empty-state {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.empty-state h3 {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.loading-spinner {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+}
