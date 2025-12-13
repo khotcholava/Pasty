@@ -5,47 +5,85 @@
   min-width: 300px;
   max-width: 300px;
   width: 300px;
-  padding: 12px 16px;
+  padding: 16px 18px;
   margin-right: 0;
   margin-bottom: 0;
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  transition: all 0.2s ease;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(50px) saturate(200%);
+  -webkit-backdrop-filter: blur(50px) saturate(200%);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
   flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15),
+    0 1px 0 rgba(255, 255, 255, 0.1) inset, 0 -1px 0 rgba(0, 0, 0, 0.1) inset;
+  position: relative;
+  overflow: hidden;
+}
+
+.clipboard-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
 }
 
 .clipboard-card:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.2);
-  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2),
+    0 2px 0 rgba(255, 255, 255, 0.15) inset, 0 -2px 0 rgba(0, 0, 0, 0.1) inset;
+}
+
+.clipboard-card:hover::before {
+  opacity: 1;
 }
 
 .clipboard-card-selected {
-  background: rgba(100, 149, 237, 0.15);
-  border-color: rgba(100, 149, 237, 0.4);
+  background: rgba(100, 149, 237, 0.1);
+  backdrop-filter: blur(50px) saturate(200%);
+  -webkit-backdrop-filter: blur(50px) saturate(200%);
+  border-color: rgba(100, 149, 237, 0.35);
+  box-shadow: 0 6px 24px rgba(100, 149, 237, 0.25),
+    0 1px 0 rgba(255, 255, 255, 0.15) inset, 0 -1px 0 rgba(0, 0, 0, 0.1) inset;
 }
 
 .clipboard-card-selected:hover {
-  background: rgba(100, 149, 237, 0.2);
-  border-color: rgba(100, 149, 237, 0.5);
+  background: rgba(100, 149, 237, 0.15);
+  border-color: rgba(100, 149, 237, 0.45);
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 10px 40px rgba(100, 149, 237, 0.3),
+    0 2px 0 rgba(255, 255, 255, 0.2) inset, 0 -2px 0 rgba(0, 0, 0, 0.1) inset;
 }
 
 .clipboard-card-content {
   flex: 1;
   min-width: 0;
   margin-right: 0;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
   display: flex;
   flex-direction: column;
+  position: relative;
+  z-index: 1;
 }
 
 .clipboard-card-preview {
   color: #ffffff;
   font-size: 14px;
-  line-height: 1.4;
-  margin-bottom: 8px;
+  line-height: 1.5;
+  margin-bottom: 10px;
   word-wrap: break-word;
   overflow-wrap: break-word;
   display: -webkit-box;
@@ -53,6 +91,7 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
   flex: 1;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
 }
 
 .clipboard-card-meta {
@@ -63,42 +102,64 @@
 }
 
 .clipboard-card-time {
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.5);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.55);
+  font-weight: 500;
+  letter-spacing: 0.2px;
 }
 
 .clipboard-card-actions {
   display: flex;
-  gap: 8px;
-  margin-top: 8px;
+  gap: 10px;
+  margin-top: 10px;
+  position: relative;
+  z-index: 1;
 }
 
 .clipboard-card-button {
-  padding: 6px 12px;
-  border: none;
-  border-radius: 4px;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   flex: 1;
+  backdrop-filter: blur(30px) saturate(200%);
+  -webkit-backdrop-filter: blur(30px) saturate(200%);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1),
+    0 1px 0 rgba(255, 255, 255, 0.05) inset;
 }
 
 .clipboard-card-button-copy {
-  background: rgba(100, 149, 237, 0.2);
-  color: #6495ed;
+  background: rgba(100, 149, 237, 0.08);
+  border-color: rgba(100, 149, 237, 0.2);
+  color: #7db3ff;
 }
 
 .clipboard-card-button-copy:hover {
-  background: rgba(100, 149, 237, 0.3);
+  background: rgba(100, 149, 237, 0.15);
+  border-color: rgba(100, 149, 237, 0.3);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(100, 149, 237, 0.2),
+    0 1px 0 rgba(255, 255, 255, 0.1) inset;
 }
 
 .clipboard-card-button-delete {
-  background: rgba(255, 99, 71, 0.2);
-  color: #ff6347;
+  background: rgba(255, 99, 71, 0.08);
+  border-color: rgba(255, 99, 71, 0.2);
+  color: #ff8c7a;
 }
 
 .clipboard-card-button-delete:hover {
-  background: rgba(255, 99, 71, 0.3);
+  background: rgba(255, 99, 71, 0.15);
+  border-color: rgba(255, 99, 71, 0.3);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 99, 71, 0.2),
+    0 1px 0 rgba(255, 255, 255, 0.1) inset;
 }
 
+.clipboard-card-button:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1) inset;
+}

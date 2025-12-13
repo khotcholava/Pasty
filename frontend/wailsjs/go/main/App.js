@@ -6,6 +6,10 @@ export function ClearAllClipboardItems() {
   return window['go']['main']['App']['ClearAllClipboardItems']();
 }
 
+export function CopyAndPaste(arg1) {
+  return window['go']['main']['App']['CopyAndPaste'](arg1);
+}
+
 export function CopyToClipboard(arg1) {
   return window['go']['main']['App']['CopyToClipboard'](arg1);
 }
@@ -16,8 +20,4 @@ export function DeleteClipboardItem(arg1) {
 
 export function GetClipboardHistory(arg1) {
   return window['go']['main']['App']['GetClipboardHistory'](arg1);
-}
-
-export function Greet(arg1) {
-  return window['go']['main']['App']['Greet'](arg1);
 }

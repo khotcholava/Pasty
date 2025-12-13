@@ -1,8 +1,8 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useCallback } from "react";
 import { ClipboardItem } from "../types/clipboard";
 import {
   GetClipboardHistory,
-  CopyToClipboard,
+  CopyAndPaste,
   DeleteClipboardItem,
   ClearAllClipboardItems,
 } from "../../wailsjs/go/main/App";
@@ -31,7 +31,7 @@ export const useClipboard = () => {
   const copyItem = useCallback(
     async (content: string) => {
       try {
-        await CopyToClipboard(content);
+        await CopyAndPaste(content);
         // Reload history after copying to show the new item
         await loadHistory();
       } catch (err) {

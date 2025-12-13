@@ -4,10 +4,10 @@ import {models} from '../models';
 
 export function ClearAllClipboardItems():Promise<void>;
 
+export function CopyAndPaste(arg1:string):Promise<void>;
+
 export function CopyToClipboard(arg1:string):Promise<void>;
 
 export function DeleteClipboardItem(arg1:number):Promise<void>;
 
 export function GetClipboardHistory(arg1:number):Promise<Array<models.ClipboardItem>>;
-
-export function Greet(arg1:string):Promise<string>;

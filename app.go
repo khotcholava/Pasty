@@ -10,8 +10,9 @@ import (
 	"pasty/models"
 
 	"github.com/atotto/clipboard"
-	"github.com/kbinani/screenshot"
+	"github.com/go-vgo/robotgo"
 	hook "github.com/robotn/gohook"
+	"github.com/vcaesar/screenshot"
 	wailsruntime "github.com/wailsapp/wails/v2/pkg/runtime"
 )
 
@@ -85,23 +86,23 @@ func (a *App) registerHotkey() {
 	}
 	defer hook.End()
 
-	fmt.Println("Hotkey listener started. Waiting for Cmd+Shift+V...")
-	fmt.Println("Press Cmd+Shift+V to toggle the window")
+	fmt.Println("Hotkey listener started. Waiting for Cmd+Shift+G...")
+	fmt.Println("Press Cmd+Shift+G to toggle the window")
 	fmt.Println("Debug: All key events will be logged when Cmd is pressed...")
 	fmt.Println("NOTE: If no events are detected, ensure the app has Accessibility permissions")
 
 	for ev := range evChan {
 
 		if ev.Kind == hook.KeyDown {
-			isVKeychar := ev.Keychar == 'V' || ev.Keychar == 'v'
+			isGKeychar := ev.Keychar == 'G' || ev.Keychar == 'g'
 
-			isVKeycode := ev.Keycode == 9 || ev.Rawcode == 9
+			isGKeycode := ev.Keycode == 5 || ev.Rawcode == 5
 
-			isVKeycodeZero := (ev.Keycode == 0 || ev.Rawcode == 0) && isVKeychar
+			isGKeycodeZero := (ev.Keycode == 0 || ev.Rawcode == 0) && isGKeychar
 
-			isV := isVKeychar || isVKeycode || isVKeycodeZero
+			isG := isGKeychar || isGKeycode || isGKeycodeZero
 
-			if isV {
+			if isG {
 				hasShift := (ev.Mask&0x200) != 0 || (ev.Mask&0x2) != 0 || (ev.Mask&0x1) != 0
 
 				hasCmd := (ev.Mask&0x1000) != 0 || // Most common
@@ -111,19 +112,19 @@ func (a *App) registerHotkey() {
 					(ev.Mask&0x8000) != 0 // High bit possibility
 
 				// Log detailed mask breakdown to identify the Command bit
-				fmt.Printf("[DEBUG] V key pressed - Keycode: %d, Rawcode: %d, Keychar: %q (%d)\n", ev.Keycode, ev.Rawcode, ev.Keychar, ev.Keychar)
+				fmt.Printf("[DEBUG] G key pressed - Keycode: %d, Rawcode: %d, Keychar: %q (%d)\n", ev.Keycode, ev.Rawcode, ev.Keychar, ev.Keychar)
 				fmt.Printf("  Mask: 0x%x (%d), Binary: %016b\n", ev.Mask, ev.Mask, ev.Mask)
 				fmt.Printf("  Bit breakdown: 0x1000=%v, 0x800=%v, 0x4000=%v, 0x2000=%v, 0x8000=%v\n",
 					(ev.Mask&0x1000) != 0, (ev.Mask&0x800) != 0, (ev.Mask&0x4000) != 0,
 					(ev.Mask&0x2000) != 0, (ev.Mask&0x8000) != 0)
 				fmt.Printf("  Detected: Cmd=%v, Shift=%v\n", hasCmd, hasShift)
 
-				// Check for Cmd+Shift+V combination
+				// Check for Cmd+Shift+G combination
 				if hasCmd && hasShift {
-					fmt.Println("✓ Cmd+Shift+V detected! Toggling window...")
+					fmt.Println("✓ Cmd+Shift+G detected! Toggling window...")
 					a.toggleWindow()
 				} else if hasShift {
-					fmt.Printf("  [INFO] Shift+V detected (no Cmd). Mask bits set:")
+					fmt.Printf("  [INFO] Shift+G detected (no Cmd). Mask bits set:")
 					for i := uint16(0); i < 16; i++ {
 						bit := uint16(1) << i
 						if (ev.Mask & bit) != 0 {
@@ -136,7 +137,7 @@ func (a *App) registerHotkey() {
 						fmt.Printf("  [HINT] Mask value (0x%x) is greater than Shift alone (0x200). Command might be using a different bit.\n", ev.Mask)
 					}
 				} else if hasCmd {
-					fmt.Println("  [INFO] Cmd+V detected (no Shift)")
+					fmt.Println("  [INFO] Cmd+G detected (no Shift)")
 				}
 			}
 		}
@@ -226,8 +227,6 @@ func (a *App) GetClipboardHistory(limit int) ([]models.ClipboardItem, error) {
 	}
 	return database.GetClipboardItems(limit)
 }
-
-// CopyToClipboard sets the clipboard content
 func (a *App) CopyToClipboard(content string) error {
 	if err := clipboard.WriteAll(content); err != nil {
 		return fmt.Errorf("failed to write to clipboard: %w", err)
@@ -241,17 +240,44 @@ func (a *App) CopyToClipboard(content string) error {
 	return nil
 }
 
-// DeleteClipboardItem removes a clipboard item by ID
+// CopyAndPaste copies content to clipboard, hides the window, and pastes at cursor
+func (a *App) CopyAndPaste(content string) error {
+	// Copy to clipboard
+	if err := clipboard.WriteAll(content); err != nil {
+		return fmt.Errorf("failed to write to clipboard: %w", err)
+	}
+
+	// Update last clipboard to prevent duplicate save
+	a.clipboardMutex.Lock()
+	a.lastClipboard = content
+	a.clipboardMutex.Unlock()
+
+	// Hide the window
+	a.mu.Lock()
+	wailsruntime.WindowHide(a.ctx)
+	a.isVisible = false
+	a.mu.Unlock()
+
+	// Wait a brief moment for window to hide and focus to return
+	time.Sleep(100 * time.Millisecond)
+
+	// Simulate Cmd+V to paste at cursor position
+	go func() {
+		err := robotgo.KeyTap("v", "cmd")
+		if err != nil {
+			fmt.Printf("WARNING: Failed to simulate paste: %v\n", err)
+		}
+	}()
+
+	return nil
+}
+
+// DeleteClipboardItem deletes a clipboard item by ID
 func (a *App) DeleteClipboardItem(id int64) error {
 	return database.DeleteClipboardItem(id)
 }
 
-// ClearAllClipboardItems removes all clipboard items from the database
+// ClearAllClipboardItems clears all clipboard items from the database
 func (a *App) ClearAllClipboardItems() error {
 	return database.ClearAll()
-}
-
-// Greet returns a greeting for the given name
-func (a *App) Greet(name string) string {
-	return fmt.Sprintf("Hello %s, It's show time!", name)
 }
